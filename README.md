@@ -11,20 +11,20 @@ Households often forget what is in the fridge until food has spoiled. PantryPal 
 - Pantry CRUD: add items with category, quantity, unit, and best-by date; adjust quantities; remove items; and filter/search the pantry.
 - Shared pantry state using React Context, with browser local storage persistence.
 - Expiry-aware dashboard and a short list of items to use first.
-- AI sous chef: asks OpenAI for one practical recipe that prioritizes items expiring soon, with clear ingredients, steps, and a waste-reduction tip.
+- AI sous chef: uses Groq or OpenAI to suggest one practical recipe that prioritizes items expiring soon, with clear ingredients, steps, and a waste-reduction tip.
 - Recipe lookup REST endpoint backed by TheMealDB.
 - Loading, validation, and error states for forms and API requests.
 - Responsive desktop sidebar and mobile navigation.
 
 ## Tech stack
 
-Next.js App Router, React, TypeScript, Tailwind CSS v4, React Context API, Fetch API, OpenAI API, and TheMealDB.
+Next.js App Router, React, TypeScript, Tailwind CSS v4, React Context API, Fetch API, Groq, OpenAI, and TheMealDB.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
 2. Install dependencies: `npm install`
-3. Copy `.env.example` to `.env.local` and set `GROQ_API_KEY` (recommended) or `OPENAI_API_KEY`. The app starts without a key; AI recipe generation will show a setup message until a key is configured.
+3. To enable AI recipe generation, copy `.env.example` to `.env.local` and set `GROQ_API_KEY` (recommended) or `OPENAI_API_KEY`. Pantry management and TheMealDB recipe lookup work without an AI key.
 4. Start the development server: `npm run dev`
 5. Open `http://localhost:3000`.
 
